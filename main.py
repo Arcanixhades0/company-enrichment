@@ -11,11 +11,14 @@ from rich.table import Table
 
 from crawl import crawl
 from enrich import extract, verify
+from profiles import fill_profiles
+from usage import account
 
 console = Console()
 
 
 async def run(domains: list[str], output: Path) -> None:
+    account({}, [])  # Validate configured rates before opening the browser.
     results = []
     slots = asyncio.Semaphore(3)
     inference = asyncio.Lock()
@@ -30,13 +33,21 @@ async def run(domains: list[str], output: Path) -> None:
             if record["pages"]:
                 async with inference:
                     console.print("Extracting", domain, markup=False)
-                    analysis, record["usage"] = await extract(domain, record["pages"])
+                    analysis = await extract(
+                        domain, record["pages"], record.setdefault("usage", {})
+                    )
             elif not record["errors"]:
                 record["errors"].append("No readable pages")
         except Exception as exc:  # noqa: BLE001 - isolate failures by domain
             record["errors"].append(f"{type(exc).__name__}: {str(exc)[:200]}")
         pages = record.pop("pages")
         record.update(verify(domain, pages, analysis))
+        before = any(p["linkedin"] for p in record["leadership"])
+        async with slots:
+            await fill_profiles(browser, record)
+        if not before and any(p["linkedin"] for p in record["leadership"]):
+            record["confidence_score"] = round(record["confidence_score"] + 0.1, 1)
+        record["usage"] = account(record.get("usage", {}), record["profile_search"])
         record["sources"] = [p["url"] for p in pages]
         record["status"] = (
             "failed" if not pages else "partial" if record["errors"] else "ok"
@@ -65,7 +76,9 @@ async def run(domains: list[str], output: Path) -> None:
         finally:
             await browser.close()
 
-    table = Table("Domain", "Status", "Pages", "Emails", "People", "Score", "Tokens")
+    table = Table(
+        "Domain", "Status", "Pages", "Emails", "People", "Score", "Tokens", "Est. USD"
+    )
     for r in results:
         usage = r.get("usage", {})
         table.add_row(
@@ -75,7 +88,10 @@ async def run(domains: list[str], output: Path) -> None:
             str(len(r["contacts"])),
             str(len(r["leadership"])),
             str(r["confidence_score"]),
-            str(usage.get("input_tokens", 0) + usage.get("output_tokens", 0)),
+            str(usage["total_tokens"]),
+            f"{usage['total_cost_usd']:.6f}"
+            if usage["total_cost_usd"] is not None
+            else "unknown",
         )
     console.print(table)
     console.print("Saved", str(output), markup=False)

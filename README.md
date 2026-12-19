@@ -31,6 +31,18 @@ Pass bare domains without paths. Omitting `-o` overwrites `output.json`. Use a d
 3. **Verification**. A customer testimonial can contain a real CEO's name and still be the wrong lead. Leadership matches therefore require a company, team, press or directory page with the name and title near each other. Explicit name and title pairs also work without the model. Email matches must use the target domain. A personal LinkedIn URL must appear on the page and contain all parts of the name in its slug.
 4. **[Batch execution](main.py)**. Up to three companies browse concurrently. Local inference runs one request at a time to limit memory use. The CLI replaces the output file after each company finishes and keeps records in input order.
 
+## Navigation and missing profiles
+
+The LangGraph state in [crawl.py](crawl.py) holds the queue, attempted URLs, evidence and errors for one domain. After each visit the graph can follow a newly discovered link, consult the founder directory or finish. The seven-attempt limit and visited URL list bound cycles. Routing uses explicit rules, so navigation itself consumes no model tokens.
+
+[Profile search](profiles.py) runs only for people without a LinkedIn link, up to five per company. By default it sends the person's name and company name to Bing through Playwright. Set `SEARCH_PROVIDER=off` to disable these queries. To use Tavily instead, set `SEARCH_PROVIDER=tavily` and put your own `TAVILY_API_KEY` in the untracked `.env` file.
+
+The search must return a unique LinkedIn personal profile with both the full name and company in the result text. The program reads search snippets without signing in to LinkedIn. Review `profile_search` for matched, unconfirmed or unavailable lookups. A missing link stays null. A search error stops additional queries for that company and leaves the core extraction status unchanged. Search results are evidence for review, not proof of identity.
+
+## Usage and cost
+
+[usage.py](usage.py) reports Ollama's prompt and completion counts, their sum and estimated USD costs per domain. The default rates assume local inference and Bing browser queries. Set `INPUT_USD_PER_MILLION` and `OUTPUT_USD_PER_MILLION` for a metered endpoint. Each count is multiplied by its rate and divided by one million. Set `TAVILY_USD_PER_SEARCH` to your effective price per basic query. Without it, a Tavily lookup leaves search and total costs null. The estimate counts attempted searches, including failed requests. It excludes hardware and electricity.
+
 ## Reading the output
 
 An `ok` record completed without a reported error. A `partial` record retains available fields after a page or model failure. A `failed` record has no usable pages. Check `errors` for details. The crawler retries HTTP 429, 502 and 503 once. It skips blocked pages and does not try to bypass challenges.

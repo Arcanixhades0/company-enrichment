@@ -2,13 +2,26 @@
   {
     "domain": "postman.com",
     "errors": [],
+    "visited": [
+      "https://postman.com/",
+      "https://www.postman.com/company/about-postman",
+      "https://www.postman.com/company/contact-sales",
+      "https://www.postman.com/company/contact-us",
+      "https://www.postman.com/company/press-media",
+      "https://www.postman.com/company/careers",
+      "https://www.postman.com/pricing"
+    ],
     "usage": {
       "model": "gemma3:4b",
       "input_tokens": 941,
-      "output_tokens": 158,
-      "api_cost_usd": 0
+      "output_tokens": 160,
+      "api_cost_usd": 0.0,
+      "search_requests": 0,
+      "search_cost_usd": 0.0,
+      "total_tokens": 1101,
+      "total_cost_usd": 0.0
     },
-    "overview": "Postman is an API platform that builds and uses APIs. Users run collections and tests to verify API workflows within their coding environments.",
+    "overview": "Postman is an API platform for building and using APIs. Users run collections and tests to verify API workflows within their coding environments.",
     "target_audience": "Developers building web apps",
     "contacts": [
       {
@@ -49,6 +62,7 @@
       }
     ],
     "confidence_score": 1.0,
+    "profile_search": [],
     "sources": [
       "https://www.postman.com/",
       "https://www.postman.com/company/about-postman/",
@@ -63,11 +77,23 @@
   {
     "domain": "supabase.com",
     "errors": [],
+    "visited": [
+      "https://supabase.com/",
+      "https://supabase.com/company",
+      "https://supabase.com/contact-us",
+      "https://supabase.com/careers",
+      "https://supabase.com/pricing",
+      "https://supabase.com/privacy"
+    ],
     "usage": {
       "model": "gemma3:4b",
       "input_tokens": 842,
       "output_tokens": 132,
-      "api_cost_usd": 0
+      "api_cost_usd": 0.0,
+      "search_requests": 2,
+      "search_cost_usd": 0.0,
+      "total_tokens": 974,
+      "total_cost_usd": 0.0
     },
     "overview": "Supabase provides a Postgres database with additional features for application development. Users integrate Supabase to manage authentication, data, and real-time functionalities within their projects.",
     "target_audience": "Developers building web applications.",
@@ -108,6 +134,20 @@
       }
     ],
     "confidence_score": 0.9,
+    "profile_search": [
+      {
+        "provider": "bing",
+        "query": "\"Paul Copplestone\" \"supabase\" site:linkedin.com/in/",
+        "results": 10,
+        "status": "unconfirmed"
+      },
+      {
+        "provider": "bing",
+        "query": "\"Ant Wilson\" \"supabase\" site:linkedin.com/in/",
+        "results": 10,
+        "status": "unconfirmed"
+      }
+    ],
     "sources": [
       "https://supabase.com/",
       "https://supabase.com/company",
@@ -122,14 +162,24 @@
   {
     "domain": "vapi.ai",
     "errors": [],
+    "visited": [
+      "https://vapi.ai/",
+      "https://vapi.ai/careers",
+      "https://vapi.ai/pricing",
+      "https://vapi.ai/privacy"
+    ],
     "usage": {
       "model": "gemma3:4b",
       "input_tokens": 685,
-      "output_tokens": 127,
-      "api_cost_usd": 0
+      "output_tokens": 128,
+      "api_cost_usd": 0.0,
+      "search_requests": 2,
+      "search_cost_usd": 0.0,
+      "total_tokens": 813,
+      "total_cost_usd": 0.0
     },
     "overview": "Vapi is a voice AI platform that enables conversations with voicebots. Users build and deploy voice agents quickly using the platform’s configuration tools.",
-    "target_audience": "Individuals developing voice-based applications.",
+    "target_audience": "Individuals creating AI assistants for conversational applications.",
     "contacts": [
       {
         "email": "support@vapi.ai",
@@ -151,6 +201,20 @@
       }
     ],
     "confidence_score": 0.9,
+    "profile_search": [
+      {
+        "provider": "bing",
+        "query": "\"Jordan Dearsley\" \"vapi\" site:linkedin.com/in/",
+        "results": 10,
+        "status": "unconfirmed"
+      },
+      {
+        "provider": "bing",
+        "query": "\"Nikhil Gupta\" \"vapi\" site:linkedin.com/in/",
+        "results": 10,
+        "status": "unconfirmed"
+      }
+    ],
     "sources": [
       "https://vapi.ai/",
       "https://vapi.ai/careers",
