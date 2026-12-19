@@ -1,0 +1,7 @@
+.venv/
+.cache/
+.env
+__pycache__/
+work/
+*.mp4
+*.tmp
